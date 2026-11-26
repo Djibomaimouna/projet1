@@ -41,6 +41,13 @@ def show_total():
     total = sum(expense["amount"] for expense in expenses)
     print(f"Total : {total:.2f}")
 
+def show_average():
+    if not expenses:
+        print("Aucune dépense enregistrée.")
+        return
+    average = sum(expense["amount"] for expense in expenses) / len(expenses)
+    print(f"Moyenne : {average:.2f}")
+
 def main():
     while True:
         print("\n===== SUIVI DES DÉPENSES =====")
@@ -48,7 +55,8 @@ def main():
         print("2. Afficher les dépenses")
         print("3. Afficher le total")
         print("4. Supprimer une dépense")
-        print("5. Quitter")
+        print("5. Afficher la moyenne")
+        print("6. Quitter")
 
         choice = input("Votre choix : ").strip()
 
@@ -61,6 +69,8 @@ def main():
         elif choice == "4":
             delete_expense()
         elif choice == "5":
+            show_average()
+        elif choice == "6":
             print("Au revoir !")
             break
         else:
